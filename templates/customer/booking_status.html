@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Details - Digital dreams and Digital Studio{% endblock %}
+
+{% block content %}
+<section class="py-5 fade-in">
+    <div class="container py-4">
+        <div class="mb-4">
+            <a href="{{ url_for('booking.dashboard') }}" class="btn btn-outline-gold btn-sm"><i class="fa-solid fa-arrow-left me-2"></i>Back to Dashboard</a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+                        <h2 class="text-white mb-0">Booking #DS-{{ booking.id }}</h2>
+                        <span class="badge-status badge-{{ booking.status.lower() }}">
+                            {{ booking.status }}
+                        </span>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <h5 class="text-muted small uppercase mb-1">Service Selected</h5>
+                            <h4 class="text-white">{{ booking.service_name }}</h4>
+                            <p class="text-muted small mb-0">{{ booking.description }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-muted small uppercase mb-1">Pricing</h5>
+                            <h4 class="text-warning">₹{{ "{:,.2f}".format(booking.price) }}</h4>
+                            <p class="text-muted small mb-0">Includes professional processing and digital copy release.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-muted small uppercase mb-1">Shoot Date</h5>
+                            <p class="text-white fs-5 mb-0"><i class="fa-solid fa-calendar-day text-warning me-2"></i>{{ booking.event_date }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-muted small uppercase mb-1">Reserved Time Slot</h5>
+                            <p class="text-white fs-5 mb-0"><i class="fa-solid fa-clock text-warning me-2"></i>{{ booking.time_slot }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-muted small uppercase mb-1">Customer Details</h5>
+                            <p class="text-white mb-0">{{ booking.customer_name }}</p>
+                            <p class="text-muted small mb-0">{{ booking.customer_email }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-muted small uppercase mb-1">Booking Created On</h5>
+                            <p class="text-white mb-0">{{ booking.booking_date }}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-dark border border-secondary rounded mb-2">
+                        <h5 class="text-white mb-2"><i class="fa-solid fa-circle-info text-warning me-2"></i>Appointment Instructions</h5>
+                        {% if booking.status == 'Pending' %}
+                            <p class="text-muted small mb-0">Our team is reviewing this slot. Once approved, you will see the status updated here. We will reach out to you via email if we need any custom details.</p>
+                        {% elif booking.status == 'Approved' %}
+                            <p class="text-muted small mb-0">Your appointment is confirmed! Please arrive at the studio 10 minutes prior to your slot. If you need to reschedule or have special outfit requirements, please call us.</p>
+                        {% elif booking.status == 'Completed' %}
+                            <p class="text-muted small mb-0">Your photo session is complete! Our creative editor is currently color-grading your pictures. You will receive an email download link to your high-res digital gallery soon.</p>
+                        {% elif booking.status == 'Rejected' %}
+                            <p class="text-muted small mb-0">Unfortunately, we could not confirm this slot due to scheduling or resource limitations. Please try choosing a different slot or contact support.</p>
+                        {% else %}
+                            <p class="text-muted small mb-0">This booking request has been cancelled. If this was a mistake, please place a new request.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

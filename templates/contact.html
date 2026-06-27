@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Digital dreams and Digital Studio{% endblock %}
+
+{% block content %}
+<section class="py-5 fade-in">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold mb-3" style="color: var(--accent-gold);">Get In Touch</h1>
+            <p class="lead text-muted">Have a query or a custom requirement? Message us and we'll reply within 24 hours.</p>
+        </div>
+
+        <div class="row g-5">
+            <!-- Contact details -->
+            <div class="col-md-5">
+                <div class="glass-card mb-4 p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="text-warning me-3"><i class="fa-solid fa-location-dot fa-2x"></i></span>
+                        <div>
+                            <h4 class="mb-1 text-white">Our Studio Location</h4>
+                            <p class="text-muted small mb-0">123 Studio Lane, Near Metro Station, Connaught Place, New Delhi, Delhi 110001</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card mb-4 p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="text-warning me-3"><i class="fa-solid fa-phone fa-2x"></i></span>
+                        <div>
+                            <h4 class="mb-1 text-white">Call/WhatsApp Us</h4>
+                            <p class="text-muted small mb-0">+91 98765 43210<br>+91 11 2345 6789</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card mb-4 p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="text-warning me-3"><i class="fa-solid fa-clock fa-2x"></i></span>
+                        <div>
+                            <h4 class="mb-1 text-white">Working Hours</h4>
+                            <p class="text-muted small mb-0">Tuesday - Sunday: 09:00 AM - 08:00 PM<br>(Closed on Mondays)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-md-7">
+                <div class="glass-card h-100">
+                    <h3 class="text-white mb-4"><i class="fa-solid fa-paper-plane text-warning me-2"></i>Send Message</h3>
+                    <form action="{{ url_for('main.contact') }}" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label text-muted">Your Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label text-muted">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label text-muted">Message/Inquiry</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell us about your shoot requirements, date ideas, or questions..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold text-dark w-100 py-3"><i class="fa-solid fa-paper-plane me-2"></i>Submit Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

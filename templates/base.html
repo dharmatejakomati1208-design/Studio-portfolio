@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Digital dreams and Digital Studio{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                <i class="fa-solid fa-camera-retro me-2"></i>Digital dreams and Digital Studio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{{ url_for('main.index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/about' %}active{% endif %}" href="{{ url_for('main.about') }}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/services' %}active{% endif %}" href="{{ url_for('main.services') }}">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/gallery' %}active{% endif %}" href="{{ url_for('main.gallery') }}">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/contact' %}active{% endif %}" href="{{ url_for('main.contact') }}">Contact</a>
+                    </li>
+                    
+                    {% if session.get('user_id') %}
+                        {% if session.get('user_role') == 'admin' %}
+                            <li class="nav-item dropdown ms-2">
+                                <a class="nav-link dropdown-toggle btn btn-outline-gold px-3 text-dark py-1" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fa-solid fa-user-shield me-1"></i>Admin Panel
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.dashboard') }}"><i class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.bookings') }}"><i class="fa-solid fa-calendar-days me-2"></i>Bookings</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.services') }}"><i class="fa-solid fa-sliders me-2"></i>Services</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.customers') }}"><i class="fa-solid fa-users me-2"></i>Customers</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.gallery') }}"><i class="fa-solid fa-images me-2"></i>Upload Photos</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('admin.contacts') }}"><i class="fa-solid fa-envelope me-2"></i>Messages</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+                                </ul>
+                            </li>
+                        {% else %}
+                            <li class="nav-item dropdown ms-2">
+                                <a class="nav-link dropdown-toggle btn btn-outline-gold px-3 text-dark py-1" href="#" id="customerDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fa-solid fa-user me-1"></i>{{ session.get('user_name') }}
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="{{ url_for('booking.dashboard') }}"><i class="fa-solid fa-table-cells-large me-2"></i>My Bookings</a></li>
+                                    <li><a class="dropdown-item" href="{{ url_for('booking.create') }}"><i class="fa-solid fa-calendar-plus me-2"></i>Book Now</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+                                </ul>
+                            </li>
+                        {% endif %}
+                    {% else %}
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-gold text-dark py-1 px-4" href="{{ url_for('auth.login') }}">Login</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category if category != 'danger' else 'danger' }} alert-dismissible fade show" role="alert" style="border-radius: 8px;">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-2">&copy; 2026 Digital Dreams and Digital Studio. All rights reserved.</p>
+            <p class="small text-muted mb-0">Capturing moments that last a lifetime. Developed for local photography excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

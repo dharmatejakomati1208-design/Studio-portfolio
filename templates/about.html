@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - Digital dreams and Digital Studio{% endblock %}
+
+{% block content %}
+<section class="py-5 fade-in">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4" style="color: var(--accent-gold);">Our Story</h1>
+                <p class="lead text-white">Digital dreams and Digital Studio was founded with a single mission: to freeze life's most precious frames into timeless art.</p>
+                <p class="text-muted">For over a decade, we have been partnering with families, couples, and brands across India to document stories of love, milestone celebrations, and brand growth. We combine modern mirrorless optics with advanced lighting aesthetics and custom color treatments.</p>
+                <p class="text-muted">We believe that a photo shoot is more than just clicking a button; it is about creating a comfortable, enjoyable environment where you can truly express yourself, resulting in authentic and beautiful pictures.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-2">
+                    <img src="/static/images/portrait.jpg" alt="About Studio" class="img-fluid rounded shadow" style="width: 100%; object-fit: cover; height: 400px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Studio Values -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold">Why Choose Us</h2>
+            <p class="text-muted">Our core standards and commitments to our clients</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="glass-card p-4 h-100">
+                    <div class="text-warning mb-3"><i class="fa-solid fa-heart fa-2x"></i></div>
+                    <h4>Passion</h4>
+                    <p class="small text-muted mb-0">We pour our hearts into every frame, treating your milestones as our own precious memories.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 h-100">
+                    <div class="text-warning mb-3"><i class="fa-solid fa-gem fa-2x"></i></div>
+                    <h4>Quality</h4>
+                    <p class="small text-muted mb-0">Using premier lenses, high-dynamic range sensors, and premium prints to ensure unmatched clarity.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 h-100">
+                    <div class="text-warning mb-3"><i class="fa-solid fa-user-group fa-2x"></i></div>
+                    <h4>Comfort</h4>
+                    <p class="small text-muted mb-0">Our friendly directions make posing natural, helping even the most camera-shy clients smile naturally.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 h-100">
+                    <div class="text-warning mb-3"><i class="fa-solid fa-calendar-check fa-2x"></i></div>
+                    <h4>Reliability</h4>
+                    <p class="small text-muted mb-0">Secure booking slot management ensures zero scheduling conflicts and timely delivery of edited albums.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold">Meet Our Creative Team</h2>
+            <p class="text-muted">The visual storytellers behind Digital dreams and Digital Studio</p>
+        </div>
+        <div class="row g-4 text-center justify-content-center">
+            <div class="col-md-4">
+                <div class="glass-card p-4">
+                    <img src="/static/images/family.jpg" alt="Lead Photographer" class="img-fluid rounded-circle mb-3 mx-auto shadow-sm" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid var(--accent-gold);">
+                    <h4 class="text-white mb-1">Rohan Deshmukh</h4>
+                    <p class="text-warning small mb-3">Founder & Lead Photographer</p>
+                    <p class="small text-muted">Specializes in candid wedding shoots and commercial layouts. Over 12 years of hands-on experience.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4">
+                    <img src="/static/images/portrait.jpg" alt="Portrait Photographer" class="img-fluid rounded-circle mb-3 mx-auto shadow-sm" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid var(--accent-gold);">
+                    <h4 class="text-white mb-1">Priya Sen</h4>
+                    <p class="text-warning small mb-3">Studio Portrait Expert</p>
+                    <p class="small text-muted">A maestro of lighting and shadow, crafting high-fashion headshots, family portraits, and newborn photography.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Bookings - Admin Panel{% endblock %}
+
+{% block content %}
+<section class="py-5 fade-in">
+    <div class="container py-4">
+        <div class="mb-5">
+            <h1 class="display-5 fw-bold text-white mb-1"><i class="fa-solid fa-calendar-days text-warning me-2"></i>Manage Bookings</h1>
+            <p class="text-muted mb-0">Approve new shoot requests, reject conflicts, and mark completed events</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Customer info</th>
+                            <th>Service Package</th>
+                            <th>Date / Reserved Slot</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-white">{{ booking.customer_name }}</div>
+                                <small class="text-muted">{{ booking.customer_email }}</small>
+                            </td>
+                            <td class="text-white">{{ booking.service_name }}</td>
+                            <td>
+                                <div><i class="fa-solid fa-calendar-day text-warning me-1"></i>{{ booking.event_date }}</div>
+                                <small class="text-muted"><i class="fa-solid fa-clock text-warning me-1"></i>{{ booking.time_slot }}</small>
+                            </td>
+                            <td><strong class="text-warning">₹{{ "{:,.2f}".format(booking.price) }}</strong></td>
+                            <td>
+                                <span class="badge-status badge-{{ booking.status.lower() }}">
+                                    {{ booking.status }}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                {% if booking.status == 'Pending' %}
+                                    <form action="{{ url_for('admin.bookings') }}" method="POST" class="d-inline">
+                                        <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                                        <button type="submit" name="action" value="approve" class="btn btn-sm btn-success px-3 me-1">
+                                            <i class="fa-solid fa-check me-1"></i>Approve
+                                        </button>
+                                        <button type="submit" name="action" value="reject" class="btn btn-sm btn-danger px-3">
+                                            <i class="fa-solid fa-xmark me-1"></i>Reject
+                                        </button>
+                                    </form>
+                                {% elif booking.status == 'Approved' %}
+                                    <form action="{{ url_for('admin.bookings') }}" method="POST" class="d-inline">
+                                        <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                                        <button type="submit" name="action" value="complete" class="btn btn-sm btn-info px-3">
+                                            <i class="fa-solid fa-circle-check me-1"></i>Mark Done
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-muted small">No action required</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <div class="text-muted mb-3"><i class="fa-solid fa-calendar-xmark fa-3x"></i></div>
+                                <h5 class="text-muted">No bookings found in the system.</h5>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Contact Messages - Admin Panel{% endblock %}
+
+{% block content %}
+<section class="py-5 fade-in">
+    <div class="container py-4">
+        <div class="mb-5">
+            <h1 class="display-5 fw-bold text-white mb-1"><i class="fa-solid fa-envelope text-warning me-2"></i>Contact Messages</h1>
+            <p class="text-muted mb-0">List of inquiries submitted by visitors via the Contact Us form</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email Address</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contact in contacts %}
+                        <tr>
+                            <td class="text-white fw-bold">{{ contact.name }}</td>
+                            <td><i class="fa-solid fa-envelope text-muted me-2"></i>{{ contact.email }}</td>
+                            <td class="text-muted small" style="white-space: pre-line; max-width: 450px;">{{ contact.message }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center py-5">
+                                <div class="text-muted mb-3"><i class="fa-solid fa-envelope-open fa-3x"></i></div>
+                                <h5 class="text-muted">No contact messages received yet.</h5>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

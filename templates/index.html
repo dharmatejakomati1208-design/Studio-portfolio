@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Digital dreams and Digital Studio - Professional Photography{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center text-md-start fade-in">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h1 class="hero-title">Digital dreams and <br>Digital Studio</h1>
+                <p class="lead text-muted mb-4 fs-4">We capture the emotions, details, and memories of your special moments. From portraits to high-end weddings, experience professional storytelling at its finest.</p>
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                    <a href="{{ url_for('booking.create') }}" class="btn btn-gold btn-lg text-dark px-4 py-3"><i class="fa-solid fa-calendar-check me-2"></i>Book Your Shoot</a>
+                    <a href="{{ url_for('main.gallery') }}" class="btn btn-outline-gold btn-lg px-4 py-3"><i class="fa-solid fa-images me-2"></i>View Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Studio Features -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-4">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="mb-3 text-warning"><i class="fa-solid fa-camera-retro fa-3x"></i></div>
+                    <h3>High-End Equipment</h3>
+                    <p class="text-muted">Using state-of-the-art camera systems, prime lenses, and professional studio strobe setups to capture sharp, stunning details.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="mb-3 text-warning"><i class="fa-solid fa-wand-magic-sparkles fa-3x"></i></div>
+                    <h3>Expert Retouching</h3>
+                    <p class="text-muted">Every selected photo undergoes color grading and meticulous skin/background correction to produce artwork ready for print.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="mb-3 text-warning"><i class="fa-solid fa-clock-rotate-left fa-3x"></i></div>
+                    <h3>Flexible Scheduling</h3>
+                    <p class="text-muted">Book customizable slots online. We prevent double-bookings to ensure you get undivided attention during your session.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Services -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Our Featured Services</h2>
+            <p class="text-muted">Explore some of our highly requested photography packages</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="glass-card service-card">
+                    <div>
+                        <h3 class="h4 mb-3 text-white">{{ service.service_name }}</h3>
+                        <p class="text-muted">{{ service.description }}</p>
+                    </div>
+                    <div>
+                        <div class="service-price">₹{{ "{:,.2f}".format(service.price) }}</div>
+                        <a href="{{ url_for('booking.create', service_id=service.id) }}" class="btn btn-gold btn-sm w-100 text-dark">Book Package</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{{ url_for('main.services') }}" class="btn btn-outline-gold px-4">View All Packages</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">What Our Clients Say</h2>
+            <p class="text-muted">Honest reviews from families, couples, and brands we've worked with</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card">
+                    <p class="fst-italic text-muted">"Digital Dreams captured our wedding in the most breathtaking way. The team was incredibly professional and the shots turned out spectacular!"</p>
+                    <div class="d-flex align-items-center mt-4">
+                        <div class="ms-0">
+                            <h5 class="mb-0 text-white">Aarav Sharma</h5>
+                            <small class="text-warning"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card">
+                    <p class="fst-italic text-muted">"Their portrait sessions are worth every rupee. The lighting, instruction, and editing were first-class. Highly recommended!"</p>
+                    <div class="d-flex align-items-center mt-4">
+                        <div class="ms-0">
+                            <h5 class="mb-0 text-white">Ananya Iyer</h5>
+                            <small class="text-warning"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card">
+                    <p class="fst-italic text-muted">"Outstanding commercial photography for our product launch. Standout lighting contrast and super fast delivery. Will book again."</p>
+                    <div class="d-flex align-items-center mt-4">
+                        <div class="ms-0">
+                            <h5 class="mb-0 text-white">Vikram Malhotra</h5>
+                            <small class="text-warning"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

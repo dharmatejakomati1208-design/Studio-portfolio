@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Services - Digital dreams and Digital Studio{% endblock %}
+
+{% block content %}
+<section class="py-5 fade-in">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold mb-3" style="color: var(--accent-gold);">Photography Packages</h1>
+            <p class="lead text-muted max-width-md mx-auto">Select a service package that fits your creative vision. Custom rates are available for specialized shoots.</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card service-card">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <span class="text-warning"><i class="fa-solid fa-camera fa-2x"></i></span>
+                            <span class="badge bg-dark border border-secondary py-2 px-3">Standard Package</span>
+                        </div>
+                        <h3 class="h4 text-white mb-3">{{ service.service_name }}</h3>
+                        <p class="text-muted mb-4">{{ service.description }}</p>
+                        
+                        <ul class="list-unstyled text-muted small mb-4">
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i>Professional lighting setup</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i>High-resolution digital delivery</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i>Print release included</li>
+                            <li class="mb-2"><i class="fa-solid fa-circle-check text-warning me-2"></i>Online private proof gallery</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <hr class="border-secondary my-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted small">Starting Price</span>
+                            <span class="service-price my-0">₹{{ "{:,.2f}".format(service.price) }}</span>
+                        </div>
+                        <a href="{{ url_for('booking.create', service_id=service.id) }}" class="btn btn-gold w-100 text-dark">
+                            <i class="fa-solid fa-calendar-check me-2"></i>Book This Session
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <h3 class="text-muted">No service packages currently configured.</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
